@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flipkart Clone</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+header{
+background:#2874f0;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+}
+
+.search-bar{
+flex-grow:1;
+margin:0 20px;
+padding:8px;
+}
+
+.header-right a{
+color:white;
+margin-left:15px;
+text-decoration:none;
+cursor:pointer;
+}
+
+.banner{
+background:#f0c14b;
+padding:50px;
+text-align:center;
+}
+
+.banner h1{
+font-size:48px;
+color:#2874f0;
+}
+
+.banner p{
+font-size:18px;
+color:#333;
+}
+
+.product-list{
+padding:20px;
+}
+
+.products{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.product-card{
+border:1px solid #ccc;
+padding:15px;
+width:220px;
+text-align:center;
+background:white;
+}
+
+.product-card img{
+width:100%;
+}
+
+.product-details{
+display:none;
+padding:30px;
+text-align:center;
+}
+
+.product-details img{
+width:300px;
+}
+
+.cart{
+display:none;
+padding:20px;
+}
+
+.cart-item{
+display:flex;
+align-items:center;
+margin-bottom:15px;
+gap:15px;
+}
+
+.cart-item img{
+width:100px;
+}
+
+button{
+background:#2874f0;
+color:white;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+margin-top:10px;
+}
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+}
+
+.search-bar{
+width:100%;
+margin:10px 0;
+}
+
+.products{
+justify-content:center;
+}
+
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Flipkart</div>
+
+<input type="text"
+class="search-bar"
+placeholder="Search for products">
+
+<div class="header-right">
+<a onclick="showHome()">Home</a>
+<a onclick="showCart()">Cart</a>
+<a href="#">Login</a>
+</div>
+</header>
+
+<div id="homeSection">
+
+<div class="banner">
+<h1>Big Billion Days Sale!</h1>
+<p>Shop the best deals on electronics, fashion, and more.</p>
+</div>
+
+<div class="product-list">
+<h2>Featured Products</h2>
+
+<div class="products" id="products"></div>
+
+</div>
+
+</div>
+
+<div class="product-details" id="productPage">
+
+<img id="product-image">
+
+<h2 id="product-name"></h2>
+
+<p id="product-description"></p>
+
+<p>
+<strong>Price:</strong>
+₹<span id="product-price"></span>
+</p>
+
+<button onclick="addToCart()">
+Add to Cart
+</button>
+
+<br><br>
+
+<button onclick="showHome()">
+Back
+</button>
+
+</div>
+
+<div class="cart" id="cartPage">
+
+<h2>Your Cart</h2>
+
+<div id="cart-items"></div>
+
+<button onclick="checkout()">
+Proceed to Checkout
+</button>
+
+</div>
+
+<script>
+
+const products=[
+{
+id:1,
+name:'Smartphone',
+description:'Latest model with high-end specs.',
+price:15000,
+image:'https://via.placeholder.com/200'
+},
+{
+id:2,
+name:'Laptop',
+description:'Powerful laptop for all your needs.',
+price:45000,
+image:'https://via.placeholder.com/200'
+},
+{
+id:3,
+name:'Headphones',
+description:'Noise cancelling headphones.',
+price:3000,
+image:'https://via.placeholder.com/200'
+},
+{
+id:4,
+name:'Smart Watch',
+description:'Track fitness and health.',
+price:5000,
+image:'https://via.placeholder.com/200'
+}
+];
+
+let cart=[];
+let selectedProduct=null;
+
+const productsContainer=
+document.getElementById("products");
+
+products.forEach(product=>{
+
+productsContainer.innerHTML+=`
+
+<div class="product-card">
+
+<img src="${product.image}">
+
+<h3>${product.name}</h3>
+
+<p>₹${product.price}</p>
+
+<button onclick="viewProduct(${product.id})">
+View Details
+</button>
+
+</div>
+
+`;
+
+});
+
+function viewProduct(id){
+
+selectedProduct=
+products.find(p=>p.id===id);
+
+document.getElementById("product-image").src=
+selectedProduct.image;
+
+document.getElementById("product-name").innerText=
+selectedProduct.name;
+
+document.getElementById("product-description").innerText=
+selectedProduct.description;
+
+document.getElementById("product-price").innerText=
+selectedProduct.price;
+
+document.getElementById("homeSection").style.display=
+"none";
+
+document.getElementById("cartPage").style.display=
+"none";
+
+document.getElementById("productPage").style.display=
+"block";
+}
+
+function addToCart(){
+
+cart.push(selectedProduct);
+
+alert("Product Added To Cart");
+}
+
+function showHome(){
+
+document.getElementById("homeSection").style.display=
+"block";
+
+document.getElementById("productPage").style.display=
+"none";
+
+document.getElementById("cartPage").style.display=
+"none";
+}
+
+function showCart(){
+
+const cartItems=
+document.getElementById("cart-items");
+
+cartItems.innerHTML="";
+
+cart.forEach(item=>{
+
+cartItems.innerHTML+=`
+
+<div class="cart-item">
+
+<img src="${item.image}">
+
+<div>
+
+<h3>${item.name}</h3>
+
+<p>₹${item.price}</p>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("homeSection").style.display=
+"none";
+
+document.getElementById("productPage").style.display=
+"none";
+
+document.getElementById("cartPage").style.display=
+"block";
+}
+
+function checkout(){
+
+alert(
+"Checkout functionality not implemented yet."
+);
+
+}
+
+</script>
+
+</body>
+</html>
